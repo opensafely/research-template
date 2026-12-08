@@ -8,11 +8,10 @@
         "ghcr.io/devcontainers/features/docker-in-docker:2": {}
     },
     "postCreateCommand": "/bin/bash /opt/devcontainer/postCreate.sh ${containerWorkspaceFolder}",
-    "postStartCommand": "/bin/bash /opt/devcontainer/postAttach.sh",
+    "postStartCommand": "opensafely launch rstudio:v1",
     "portsAttributes": {
         "8787": {
             "label": "RStudio IDE",
-            "onAutoForward": "silent"
         }
     },
     // Configure tool-specific properties.
