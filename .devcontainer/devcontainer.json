@@ -9,12 +9,10 @@
     },
     "postCreateCommand": "/bin/bash /opt/devcontainer/postCreate.sh ${containerWorkspaceFolder}",
     "postStartCommand": "/bin/bash /opt/devcontainer/postAttach.sh",
-    "forwardPorts": [
-        8787
-    ],
     "portsAttributes": {
         "8787": {
-            "label": "RStudio IDE"
+            "label": "RStudio IDE",
+            "onAutoForward": "silent"
         }
     },
     // Configure tool-specific properties.
@@ -44,6 +42,9 @@
                 "python.defaultInterpreterPath": "/opt/venv/bin/python",
                 "python.terminal.activateEnvInCurrentTerminal": true,
                 "python.terminal.activateEnvironment": true,
+                "remote.autoForwardPorts": true,
+                "remote.autoForwardPortsSource": "process",
+                "remote.restoreForwardedPorts": false,
                 "window.autoDetectColorScheme": true
             }
         }
