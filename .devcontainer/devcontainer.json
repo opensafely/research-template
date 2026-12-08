@@ -8,13 +8,12 @@
         "ghcr.io/devcontainers/features/docker-in-docker:2": {}
     },
     "postCreateCommand": "/bin/bash /opt/devcontainer/postCreate.sh ${containerWorkspaceFolder}",
-    "postAttachCommand": "opensafely launch rstudio:v1",
+    "postAttachCommand": "/bin/bash /opt/devcontainer/postCreate.sh ${containerWorkspaceFolder} && echo \"RStudio IDE: https://${CODESPACE_NAME}-8787.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}\"",
     "portsAttributes": {
         "8787": {
-            "label": "RStudio IDE",
+            "label": "RStudio IDE"
         }
     },
-    "forwardPorts": [8787],
     // Configure tool-specific properties.
     "customizations": {
         "codespaces": {
@@ -43,7 +42,7 @@
                 "python.terminal.activateEnvInCurrentTerminal": true,
                 "python.terminal.activateEnvironment": true,
                 "remote.autoForwardPorts": true,
-                "remote.autoForwardPortsSource": "process",
+                "remote.autoForwardPortsSource": "hybrid",
                 "remote.restoreForwardedPorts": false,
                 "window.autoDetectColorScheme": true
             }
@@ -54,5 +53,4 @@
     "remoteEnv": {
         "MAX_WORKERS": "2"
     },
-    "waitFor": "postStartCommand"
 }
