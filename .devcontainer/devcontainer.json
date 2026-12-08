@@ -53,5 +53,6 @@
     // "remoteUser": "root"
     "remoteEnv": {
         "MAX_WORKERS": "2"
-    }
+    },
+    "waitFor": "postStartCommand"
 }
