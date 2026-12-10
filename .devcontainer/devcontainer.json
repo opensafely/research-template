@@ -57,6 +57,8 @@
     // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
     // "remoteUser": "root"
     "remoteEnv": {
-        "MAX_WORKERS": "2"
+        "MAX_WORKERS": "2",
+        "VIRTUAL_ENV": "${containerWorkspaceFolder}/.venv",
+        "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}"
     }
 }
