@@ -2,19 +2,25 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/python
 {
     "name": "OpenSAFELY",
-    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
     // Features to add to the dev container. More info: https://containers.dev/features.
     "features": {
         "ghcr.io/devcontainers/features/docker-in-docker:4": {}
     },
     "postCreateCommand": "/bin/bash .devcontainer/postCreate.sh",
-    "postAttachCommand": "/bin/bash .devcontainer/postAttach.sh",
-    "forwardPorts": [
-        8787
-    ],
+    "postStartCommand": "caddy start --config /etc/caddy/Caddyfile && ${containerWorkspaceFolder}/.venv/bin/opensafely launch rstudio -p 8787 --background",
+    "forwardPorts": [8788],
     "portsAttributes": {
         "8787": {
-            "label": "RStudio IDE"
+            "label": "RStudio Internal",
+            "onAutoForward": "ignore"
+        },
+        "8788": {
+            "label": "RStudio IDE",
+            "onAutoForward": "notify",
+            "protocol": "http"
         }
     },
     // Configure tool-specific properties.
@@ -41,7 +47,7 @@
                 "files.autoSaveDelay": 1000,
                 "git.autofetch": true,
                 "python.analysis.extraPaths": [".devcontainer/ehrql-main/"],
-                "python.defaultInterpreterPath": "./venv/bin/python",
+                "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
                 "python.terminal.activateEnvInCurrentTerminal": true,
                 "python.terminal.activateEnvironment": true,
                 "window.autoDetectColorScheme": true
@@ -51,6 +57,8 @@
     // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
     // "remoteUser": "root"
     "remoteEnv": {
-        "MAX_WORKERS": "2"
+        "MAX_WORKERS": "2",
+        "VIRTUAL_ENV": "${containerWorkspaceFolder}/.venv",
+        "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}"
     }
 }
