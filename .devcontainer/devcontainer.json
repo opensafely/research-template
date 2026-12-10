@@ -2,19 +2,25 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/python
 {
     "name": "OpenSAFELY",
-    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
     // Features to add to the dev container. More info: https://containers.dev/features.
     "features": {
         "ghcr.io/devcontainers/features/docker-in-docker:2": {}
     },
-    "postCreateCommand": "/bin/bash .devcontainer/postCreate.sh",
-    "postAttachCommand": "/bin/bash .devcontainer/postAttach.sh",
-    "forwardPorts": [
-        8787
-    ],
+    "postCreateCommand": "/bin/bash /opt/devcontainer/postCreate.sh ${containerWorkspaceFolder}",
+    "postStartCommand": "caddy start --config /etc/caddy/Caddyfile && sudo rstudio-server start",
+    "forwardPorts": [8788],
     "portsAttributes": {
         "8787": {
-            "label": "RStudio IDE"
+            "label": "RStudio Internal",
+            "onAutoForward": "ignore"
+        },
+        "8788": {
+            "label": "RStudio IDE",
+            "onAutoForward": "notify",
+            "protocol": "http"
         }
     },
     // Configure tool-specific properties.
@@ -41,7 +47,7 @@
                 "files.autoSaveDelay": 1000,
                 "git.autofetch": true,
                 "python.analysis.extraPaths": [".devcontainer/ehrql-main/"],
-                "python.defaultInterpreterPath": "./venv/bin/python",
+                "python.defaultInterpreterPath": "/opt/venv/bin/python",
                 "python.terminal.activateEnvInCurrentTerminal": true,
                 "python.terminal.activateEnvironment": true,
                 "window.autoDetectColorScheme": true
