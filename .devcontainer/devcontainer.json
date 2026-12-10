@@ -47,7 +47,7 @@
                 "files.autoSaveDelay": 1000,
                 "git.autofetch": true,
                 "python.analysis.extraPaths": [".devcontainer/ehrql-main/"],
-                "python.defaultInterpreterPath": "/opt/venv/bin/python",
+                "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
                 "python.terminal.activateEnvInCurrentTerminal": true,
                 "python.terminal.activateEnvironment": true,
                 "window.autoDetectColorScheme": true
