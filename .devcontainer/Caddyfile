@@ -1,0 +1,15 @@
+{
+    admin off
+    auto_https off
+}
+
+http://:8788 {
+    @codespaces header_regexp X-Forwarded-Host ^\Q{$CODESPACE_NAME}\E-[0-9]+\.\Q{$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}\E$
+
+    reverse_proxy @codespaces 127.0.0.1:8787 {
+        header_up Host {http.request.header.X-Forwarded-Host}
+        header_up X-Forwarded-Proto https
+    }
+
+    reverse_proxy 127.0.0.1:8787
+}
