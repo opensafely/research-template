@@ -9,7 +9,7 @@
     "features": {
         "ghcr.io/devcontainers/features/docker-in-docker:2": {}
     },
-    "postCreateCommand": "/bin/bash /opt/devcontainer/postCreate.sh ${containerWorkspaceFolder}",
+    "postCreateCommand": "/bin/bash .devcontainer/postCreate.sh",
     "postStartCommand": "caddy start --config /etc/caddy/Caddyfile && opensafely launch rstudio -p 8787 --background",
     "forwardPorts": [8788],
     "portsAttributes": {
