@@ -1,10 +1,14 @@
-#download and extract latest ehrql source
+#!/bin/bash
+set -euo pipefail
+
+# Download and extract latest ehrQL source
 wget https://github.com/opensafely-core/ehrql/archive/main.zip -P .devcontainer
 unzip -o .devcontainer/main.zip -d .devcontainer/
 rm .devcontainer/main.zip
 
-# install python and dependencies, set up virtualenv
-sudo apt update
-wget https://github.com/opensafely-core/python-docker/raw/refs/heads/main/v2/dependencies.txt -q -O - | sed 's/^#.*//' | sudo xargs apt-get install --yes --no-install-recommends
-pip install virtualenv opensafely
-python3 -m virtualenv .venv
+# Install Python and create virtual environment
+uv python install 3.14
+uv venv --python 3.14 .venv
+
+# Install OpenSAFELY CLI
+uv pip install --python .venv/bin/python opensafely
