@@ -1,0 +1,33 @@
+{
+        admin off
+        auto_https off
+        servers {
+                trusted_proxies static private_ranges
+        }
+}
+
+http://:8788 {
+        header {
+                -Server
+                # Would "nosniff" break any R Studio functionality?
+                # X-Content-Type-Options "nosniff"
+                X-Frame-Options "SAMEORIGIN"
+                Referrer-Policy "strict-origin-when-cross-origin"
+        }
+
+        @codespaces {
+                remote_ip private_ranges
+                header_regexp X-Forwarded-Host ^\Q{$CODESPACE_NAME}\E-8788\.\Q{$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}\E$
+        }
+
+        handle @codespaces {
+                reverse_proxy 127.0.0.1:8787 {
+                        header_up Host {http.request.header.X-Forwarded-Host}
+                        header_up X-Forwarded-Proto https
+                }
+        }
+
+        handle {
+                respond "Forbidden" 403
+        }
+}
